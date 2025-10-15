@@ -11,7 +11,6 @@ export default function Home() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
-  // Lấy tất cả tags duy nhất
   const allTags = useMemo(() => {
     const tags = new Set<string>();
     articles.forEach(article => {
@@ -20,11 +19,9 @@ export default function Home() {
     return Array.from(tags).sort();
   }, []);
 
-  // Lọc và sắp xếp bài viết - cải thiện để search cả excerpt
   const filteredArticles = useMemo(() => {
     let filtered = articles;
 
-    // Lọc theo search term (tìm trong cả title và excerpt)
     if (searchTerm) {
       const searchLower = searchTerm.toLowerCase();
       filtered = filtered.filter(article =>
@@ -33,21 +30,18 @@ export default function Home() {
       );
     }
 
-    // Lọc theo tag
     if (selectedTag) {
       filtered = filtered.filter(article =>
         article.tags.includes(selectedTag)
       );
     }
 
-    // Sắp xếp theo ngày (mới nhất trước)
     return filtered.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   }, [searchTerm, selectedTag]);
 
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Header */}
         <header className="text-center mb-12">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Blog Bài Viết
@@ -57,7 +51,6 @@ export default function Home() {
           </p>
         </header>
 
-        {/* Filters */}
         <div className="mb-8 space-y-6">
           <div className="flex justify-center">
             <SearchBox
@@ -76,7 +69,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Results Info */}
         <ResultsInfo
           totalResults={filteredArticles.length}
           searchTerm={searchTerm}
@@ -84,7 +76,6 @@ export default function Home() {
           totalArticles={articles.length}
         />
 
-        {/* Articles Grid */}
         {filteredArticles.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredArticles.map((article) => (
